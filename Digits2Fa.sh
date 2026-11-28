@@ -64,7 +64,7 @@ fi
 #   add --arabic to also convert the Arabic-Indic digits
 STATUS=1
 if [ "$DEPS_OK" = 1 ]; then
-    $PY Digits2Fa.py . --mode component --suffix=-FD -r --collect per-folder --collect-folder "FD(Farsi Digits)"
+    $PY Digits2Fa.py . --mode component --suffix=-FD -r --collect per-folder --collect-folder "FD(FarsiDigits)"
     STATUS=$?
 fi
 

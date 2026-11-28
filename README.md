@@ -134,9 +134,9 @@ python Digits2Fa.py ./fonts --cmap --suffix=-FD --collect none -o ./out
 | `single` | If more than one font is converted, **all** results of the run are put together in one folder (named by `--collect-folder`) in the input folder. If two fonts would get the same file name, the sub-folder structure is kept inside that folder. |
 
 ```bash
-python Digits2Fa.py ./fonts -m component -s=-FD -r --collect per-folder --collect-folder "FD(Farsi Digits)"
+python Digits2Fa.py ./fonts -m component -s=-FD -r --collect per-folder --collect-folder "FD(FarsiDigits)"
 
-python Digits2Fa.py ./fonts -m component -s=-FD -r --collect single --collect-folder "FD(Farsi Digits)"
+python Digits2Fa.py ./fonts -m component -s=-FD -r --collect single --collect-folder "FD(FarsiDigits)"
 
 python Digits2Fa.py ./fonts -m component -s=-FD -r --collect none
 ```
@@ -147,11 +147,11 @@ Result of `--collect per-folder`:
 fonts/
 ├── A-Regular.ttf
 ├── A-Bold.ttf
-├── FD(Farsi Digits)/        <- A-FD-Regular.ttf, A-FD-Bold.ttf
+├── FD(FarsiDigits)/        <- A-FD-Regular.ttf, A-FD-Bold.ttf
 ├── TTF/
 │   ├── B-Regular.ttf
 │   ├── B-Bold.ttf
-│   └── FD(Farsi Digits)/    <- B-FD-Regular.ttf, B-FD-Bold.ttf
+│   └── FD(FarsiDigits)/    <- B-FD-Regular.ttf, B-FD-Bold.ttf
 └── Single/
     ├── D-Regular.ttf
     └── D-FD-Regular.ttf     <- only one font: next to it
@@ -164,7 +164,7 @@ fonts/
 ├── A-Regular.ttf, A-Bold.ttf
 ├── TTF/B-Regular.ttf, B-Bold.ttf
 ├── Single/D-Regular.ttf
-└── FD(Farsi Digits)/        <- A-FD-Regular.ttf, A-FD-Bold.ttf, B-FD-Regular.ttf, ...
+└── FD(FarsiDigits)/        <- A-FD-Regular.ttf, A-FD-Bold.ttf, B-FD-Regular.ttf, ...
 ```
 
 The collect folders are not searched again on the next run. With `--output ./out` the same structure is created inside `./out`.
@@ -176,11 +176,11 @@ In folder mode a failing font is reported and skipped; the others are still conv
 Put the launcher and `Digits2Fa.py` in the folder that contains your fonts and run the launcher (Windows: double-click `Digits2Fa.bat`; macOS / Linux: run `Digits2Fa.sh` in a terminal, see below). **By default it converts every font in that folder and in all its sub-folders** (`.ttf`, `.otf`, `.woff`, `.woff2`):
 
 ```
-python Digits2Fa.py . --mode component --suffix=-FD -r --collect per-folder --collect-folder "FD(Farsi Digits)"
+python Digits2Fa.py . --mode component --suffix=-FD -r --collect per-folder --collect-folder "FD(FarsiDigits)"
 ```
 
 - The suffix is `-FD`.
-- `--collect per-folder`: in every folder where more than one font is found, the results are put in a sub-folder called `FD(Farsi Digits)` inside that same folder, so the folder structure of your font package stays intact and the converted fonts sit next to the originals. The folder name and the `--collect` choice are only arguments in the launcher; change them there if you like (for example `--collect single` to get everything in one folder). The Python script itself has no defaults for them.
+- `--collect per-folder`: in every folder where more than one font is found, the results are put in a sub-folder called `FD(FarsiDigits)` inside that same folder, so the folder structure of your font package stays intact and the converted fonts sit next to the originals. The folder name and the `--collect` choice are only arguments in the launcher; change them there if you like (for example `--collect single` to get everything in one folder). The Python script itself has no defaults for them.
 - A folder with a single font gets the result right beside it.
 - When run in an interactive terminal, `Digits2Fa.sh` ends with "Press any key to close..." so the window stays open after a double-click and you can read the result (delete that block at the end of the file if you don't want it).
 - Before converting, the launcher checks whether `fonttools` and `brotli` are installed and installs only the missing ones with `pip install` (no upgrade). Both are required: if either can't be installed, nothing is converted and a message tells you how to install it yourself.
@@ -256,7 +256,7 @@ The suffix goes **after the family name and before the style (weight) name**. Th
 
 **1.1**
 - The launchers (`.bat`, `.sh`) now convert every font in their folder and all sub-folders by default, with suffix `-FD`.
-- New `--collect per-folder|single|none` argument (required for a folder input, no default) and `--collect-folder NAME`: results next to the originals, in a sub-folder of every folder with more than one font (the launchers use `per-folder` and `FD(Farsi Digits)`, so the folder structure is kept), or all together in one folder.
+- New `--collect per-folder|single|none` argument (required for a folder input, no default) and `--collect-folder NAME`: results next to the originals, in a sub-folder of every folder with more than one font (the launchers use `per-folder` and `FD(FarsiDigits)`, so the folder structure is kept), or all together in one folder.
 - New `--version` argument.
 - The launchers check the dependencies (`fonttools`, `brotli`) first and install only the missing ones; nothing is upgraded. Both are required.
 - Added `requirements.txt`.

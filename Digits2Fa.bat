@@ -63,7 +63,7 @@ REM                             single     = all results together in ONE folder
 REM                             none       = just next to the originals
 REM   --collect-folder NAME   name of that folder (change it freely; not used with none)
 REM   add --arabic to also convert the Arabic-Indic digits
-%PY% Digits2Fa.py . --mode component --suffix=-FD -r --collect per-folder --collect-folder "FD(Farsi Digits)"
+%PY% Digits2Fa.py . --mode component --suffix=-FD -r --collect per-folder --collect-folder "FD(FarsiDigits)"
 
 REM ---- Only one font (commented example) ------------------------------------
 REM %PY% Digits2Fa.py "Font.ttf" --mode component --suffix=-FD

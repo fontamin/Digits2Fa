@@ -55,79 +55,36 @@ Write the suffix as --suffix=-FD (with '='), otherwise a leading dash may be
 read as an option.  A suffix without a dash (--suffix FD) works too.
 
   Single file, Latin digits only
-    python Digits2Fa.py Font.ttf \
-        --mode component \
-        --suffix=-FD
+    python Digits2Fa.py Font.ttf --mode component --suffix=-FD
 
-    python Digits2Fa.py Font.ttf \
-        --mode copy \
-        --suffix=-FD
+    python Digits2Fa.py Font.ttf --mode copy --suffix=-FD
 
-    python Digits2Fa.py Font.ttf \
-        --cmap \
-        --suffix=-FD
+    python Digits2Fa.py Font.ttf --cmap --suffix=-FD
 
   Single file, Latin + Arabic-Indic digits
-    python Digits2Fa.py Font.ttf \
-        --mode component \
-        --suffix=-FD \
-        --arabic
+    python Digits2Fa.py Font.ttf --mode component --suffix=-FD --arabic
 
-    python Digits2Fa.py Font.ttf \
-        --mode copy \
-        --suffix=-FD \
-        --arabic
+    python Digits2Fa.py Font.ttf --mode copy --suffix=-FD --arabic
 
-    python Digits2Fa.py Font.ttf \
-        --cmap \
-        --suffix=-FD \
-        --arabic
+    python Digits2Fa.py Font.ttf --cmap --suffix=-FD --arabic
 
   Output path / keep the intermediate TTX
-    python Digits2Fa.py Font.ttf \
-        -m component \
-        -s=-FD \
-        -o out/Font-FD.ttf
+    python Digits2Fa.py Font.ttf -m component -s=-FD -o out/Font-FD.ttf
 
-    python Digits2Fa.py Font.ttf \
-        -m copy \
-        -s=-FD \
-        --keep-ttx
+    python Digits2Fa.py Font.ttf -m copy -s=-FD --keep-ttx
 
   A folder (every .ttf .otf .woff .woff2 in it; -r also searches sub-folders;
   --collect is required, see below; with -o the output folder keeps the
   sub-folder structure)
-    python Digits2Fa.py ./fonts \
-        --mode component \
-        --suffix=-FD \
-        --collect none
+    python Digits2Fa.py ./fonts --mode component --suffix=-FD --collect none
 
-    python Digits2Fa.py ./fonts \
-        --mode copy \
-        --suffix=-FD \
-        -r \
-        --collect none
+    python Digits2Fa.py ./fonts --mode copy --suffix=-FD -r --collect none
 
-    python Digits2Fa.py ./fonts \
-        --mode component \
-        --suffix=-FD \
-        --arabic \
-        -r \
-        --collect none \
-        -o ./out
+    python Digits2Fa.py ./fonts --mode component --suffix=-FD --arabic -r --collect none -o ./out
 
-    python Digits2Fa.py ./fonts \
-        --cmap \
-        --suffix=-FD \
-        --collect none \
-        -o ./out
+    python Digits2Fa.py ./fonts --cmap --suffix=-FD --collect none -o ./out
 
-    python Digits2Fa.py ./fonts \
-        --cmap \
-        --suffix=-FD \
-        --arabic \
-        -r \
-        --collect none
+    python Digits2Fa.py ./fonts --cmap --suffix=-FD --arabic -r --collect none
 
 Where the results go (folder input; --collect is required, there is no default)
     --collect none         results are written next to the originals
@@ -146,25 +103,11 @@ Where the results go (folder input; --collect is required, there is no default)
                            none.  No default name.  These folders are not
                            searched again on the next run.  With --output the
                            same structure is created inside the output folder.
-    python Digits2Fa.py ./fonts \
-        -m component \
-        -s=-FD \
-        -r \
-        --collect per-folder \
-        --collect-folder "FD(Farsi Digits)"
+    python Digits2Fa.py ./fonts -m component -s=-FD -r --collect per-folder --collect-folder "FD(Farsi Digits)"
 
-    python Digits2Fa.py ./fonts \
-        -m component \
-        -s=-FD \
-        -r \
-        --collect single \
-        --collect-folder "FD(Farsi Digits)"
+    python Digits2Fa.py ./fonts -m component -s=-FD -r --collect single --collect-folder "FD(Farsi Digits)"
 
-    python Digits2Fa.py ./fonts \
-        -m component \
-        -s=-FD \
-        -r \
-        --collect none
+    python Digits2Fa.py ./fonts -m component -s=-FD -r --collect none
 
 Rules: --suffix is always required (the new font must not share the name of
 the old one); --mode is required unless --cmap is given; --mode and --cmap
